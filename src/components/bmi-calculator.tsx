@@ -70,6 +70,10 @@ export default function BmiCalculator() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       unit: 'metric',
+      weight: '' as unknown as number,
+      height: '' as unknown as number,
+      height_ft: '' as unknown as number,
+      height_in: '' as unknown as number,
     },
   });
 
@@ -126,13 +130,25 @@ export default function BmiCalculator() {
     const newUnit = value as UnitSystem;
     setUnit(newUnit);
     form.setValue('unit', newUnit);
-    form.reset({ unit: newUnit });
+    form.reset({
+      unit: newUnit,
+      weight: '' as unknown as number,
+      height: '' as unknown as number,
+      height_ft: '' as unknown as number,
+      height_in: '' as unknown as number,
+    });
     setResult(null);
     setAiTips('');
   };
   
   const clearForm = () => {
-    form.reset({ unit });
+    form.reset({
+      unit,
+      weight: '' as unknown as number,
+      height: '' as unknown as number,
+      height_ft: '' as unknown as number,
+      height_in: '' as unknown as number,
+    });
     setResult(null);
     setAiTips('');
   };
