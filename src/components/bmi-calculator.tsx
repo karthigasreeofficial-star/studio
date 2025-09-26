@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -27,7 +27,7 @@ const formSchema = z.object({
   unit: z.enum(['metric', 'imperial']),
 }).refine(data => {
   if (data.unit === 'imperial') {
-    return (data.height_ft || 0) > 0;
+    return (data.height_ft || 0) > 0 || (data.height_in || 0) > 0;
   }
   return (data.height || 0) > 0;
 }, {
@@ -60,6 +60,11 @@ export default function BmiCalculator() {
   const [aiTips, setAiTips] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
   const [history, setHistory] = useLocalStorage<HistoryEntry[]>('bmi-history', []);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -312,7 +317,7 @@ export default function BmiCalculator() {
         </div>
       </div>
 
-      {history.length > 0 && (
+      {isClient && history.length > 0 && (
         <div className="mt-16">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-3xl font-bold font-headline text-primary">Your History</h2>
