@@ -1,3 +1,9 @@
+import BmiCalculator from '@/components/bmi-calculator';
+
 export default function Home() {
-  return <></>;
+  return (
+    <main>
+      <BmiCalculator />
+    </main>
+  );
 }
